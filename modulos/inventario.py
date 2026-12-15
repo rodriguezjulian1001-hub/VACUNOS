@@ -37,8 +37,26 @@ def mostrar_inventario(contenedor):
     columnas = ("ID", "Arete", "Raza", "Sexo", "Estado", "Crias", "Ingreso")
     tabla = ttk.Treeview(tabla_frame, columns=columnas, show="headings", height=18)
     style = ttk.Style()
-    style.configure("Treeview", font=FONT_VALUE, rowheight=28, background=C["bg_card"], fieldbackground=C["bg_card"])
-    style.configure("Treeview.Heading", font=FONT_TITLE)
+    style.configure(
+        "Treeview",
+        font=FONT_VALUE,
+        rowheight=28,
+        background=C["bg_card"],
+        fieldbackground=C["bg_card"],
+        foreground=C["text_title"],
+    )
+    style.map(
+        "Treeview",
+        background=[("selected", C["header_mid"])],
+        foreground=[("selected", C["text_white"])],
+    )
+    style.configure(
+        "Treeview.Heading",
+        font=FONT_TITLE,
+        background=C["bg_input"],
+        foreground=C["text_title"],
+        relief="flat",
+    )
     for col in columnas:
         tabla.heading(col, text=col)
         tabla.column(col, width=110, anchor="center")

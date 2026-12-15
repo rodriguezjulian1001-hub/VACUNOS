@@ -11,6 +11,7 @@ C = {
     "header_mid"   : "#2d6a4f",
     "accent"       : "#27ae60",
     "accent_hover" : "#1e8449",
+    "accent_fg"    : "#ffffff",
     "border"       : "#dde8e1",
     "text_title"   : "#1a2e22",
     "text_sub"     : "#5a7a65",
@@ -78,6 +79,13 @@ def combo_moderno(parent, values, **kwargs):
     style = ttk.Style()
     style.configure("Modern.TCombobox", fieldbackground=C["bg_input"],
                     background=C["bg_input"], foreground=C["text_title"])
+    style.map(
+        "Modern.TCombobox",
+        fieldbackground=[("readonly", C["bg_input"])],
+        foreground=[("readonly", C["text_title"])],
+        selectbackground=[("readonly", C["bg_input"])],
+        selectforeground=[("readonly", C["text_title"])],
+    )
     c = ttk.Combobox(parent, values=values, font=FONT_VALUE,
                      state="readonly", style="Modern.TCombobox", **kwargs)
     c.pack(fill="x", pady=(0, 2), ipady=4)
@@ -95,7 +103,7 @@ def texto_moderno(parent, height=4):
 def boton_primario(parent, texto, comando, bg=None, fg=None):
     """Botón verde principal."""
     bg = bg or C["accent"]
-    fg = fg or C["text_white"]
+    fg = fg if fg is not None else C["accent_fg"]
     btn = tk.Button(parent, text=texto, font=FONT_BTN,
                     bg=bg, fg=fg, relief="flat", cursor="hand2",
                     activebackground=C["accent_hover"], activeforeground=fg,

@@ -229,6 +229,6 @@ def abrir_formulario(tabla_principal):
     btn_frame = tk.Frame(ventana_registro, bg=C["bg_page"], padx=30, pady=16)
     btn_frame.pack(fill="x")
     tk.Button(btn_frame, text="💾   GUARDAR ANIMAL", font=FONT_BTN,
-              bg=C["accent"], fg="white", relief="flat", cursor="hand2",
+              bg=C["accent"], fg=C["accent_fg"], relief="flat", cursor="hand2",
               activebackground=C["accent_hover"],
               command=_guardar).pack(fill="x", ipady=11)

@@ -67,8 +67,20 @@ def mostrar_hoja_clinica(contenedor):
         rowheight=28,
         background=C["bg_card"],
         fieldbackground=C["bg_card"],
+        foreground=C["text_title"],
     )
-    style.configure("Treeview.Heading", font=("Segoe UI", 9, "bold"))
+    style.map(
+        "Treeview",
+        background=[("selected", C["header_mid"])],
+        foreground=[("selected", C["text_white"])],
+    )
+    style.configure(
+        "Treeview.Heading",
+        font=("Segoe UI", 9, "bold"),
+        background=C["bg_input"],
+        foreground=C["text_title"],
+        relief="flat",
+    )
     for columna in columnas:
         tabla.heading(columna, text=columna)
         tabla.column(
