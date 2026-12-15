@@ -1,4 +1,8 @@
-"""Inventario y eliminacion de animales registrados."""
+"""Vista de inventario de ganado en VACUNOS.
+
+Muestra los animales registrados en una tabla con búsqueda en tiempo real por
+arete y permite eliminar un animal junto con sus registros asociados.
+"""
 import tkinter as tk
 from tkinter import messagebox, ttk
 

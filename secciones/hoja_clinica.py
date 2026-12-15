@@ -1,4 +1,8 @@
-"""Consulta y registro de eventos en la hoja clinica del ganado."""
+"""Vista de hoja clínica y seguimiento médico del ganado en VACUNOS.
+
+Lista los animales con su conteo de eventos y abre el historial detallado para
+registrar eventos médicos, días de retiro, recordatorios, costos y gráficas.
+"""
 from datetime import datetime
 import tkinter as tk
 from tkinter import messagebox, ttk
