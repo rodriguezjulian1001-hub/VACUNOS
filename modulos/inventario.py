@@ -26,7 +26,7 @@ def mostrar_inventario(contenedor):
     busqueda_frame = tk.Frame(main_frame, bg=C["bg_card"], highlightbackground=C["border"], highlightthickness=1)
     busqueda_frame.pack(fill="x", pady=10)
     tk.Label(busqueda_frame, text="🔍  Buscar por Arete:", bg=C["bg_card"], font=FONT_VALUE, fg=C["text_sub"]).pack(side="left", padx=10)
-    ent_buscar = tk.Entry(busqueda_frame, font=FONT_VALUE, bg=C["bg_input"],
+    ent_buscar = tk.Entry(busqueda_frame, font=FONT_VALUE, bg=C["bg_input"], fg=C["text_title"],
                           relief="flat", highlightbackground=C["border"], highlightthickness=1)
     ent_buscar.pack(side="left", fill="x", expand=True, padx=10, ipady=6)
 

@@ -223,31 +223,46 @@ def generar_vista_previa(
         canvas3.get_tk_widget().pack(pady=5, fill="x", padx=10)
 
 
-def _agregar_pagina_tabla(pdf, titulo, df):
-    """Agrega una página de reporte con el contenido tabular de un DataFrame."""
-    fig, ax = plt.subplots(figsize=(8.5, 11))
-    fig.patch.set_facecolor("white")
-    ax.axis("off")
-    ax.set_title(titulo, fontsize=14, fontweight="bold", pad=20, loc="left")
-
+def _agregar_pagina_tabla(pdf, titulo, df, filas_por_pagina=35):
+    """Agrega una o varias páginas de reporte con el contenido tabular de un DataFrame."""
     if df is None or df.empty:
+        fig, ax = plt.subplots(figsize=(8.5, 11))
+        fig.patch.set_facecolor("white")
+        ax.axis("off")
+        ax.set_title(titulo, fontsize=14, fontweight="bold", pad=20, loc="left")
         ax.text(0.05, 0.9, "No hay registros disponibles para esta sección.", fontsize=11)
         pdf.savefig(fig, bbox_inches="tight")
         plt.close(fig)
         return
 
-    df_visible = df.head(35).fillna("")
-    tabla = ax.table(
-        cellText=df_visible.values,
-        colLabels=df_visible.columns,
-        loc="upper left",
-        cellLoc="center",
-    )
-    tabla.auto_set_font_size(False)
-    tabla.set_fontsize(8)
-    tabla.scale(1, 1.3)
-    pdf.savefig(fig, bbox_inches="tight")
-    plt.close(fig)
+    df_limpio = df.fillna("")
+    total_filas = len(df_limpio)
+    total_paginas = (total_filas + filas_por_pagina - 1) // filas_por_pagina
+
+    for num_pagina in range(total_paginas):
+        inicio = num_pagina * filas_por_pagina
+        fin = inicio + filas_por_pagina
+        df_bloque = df_limpio.iloc[inicio:fin]
+
+        titulo_pagina = (
+            titulo if total_paginas == 1 else f"{titulo} (Página {num_pagina + 1}/{total_paginas})"
+        )
+        fig, ax = plt.subplots(figsize=(8.5, 11))
+        fig.patch.set_facecolor("white")
+        ax.axis("off")
+        ax.set_title(titulo_pagina, fontsize=14, fontweight="bold", pad=20, loc="left")
+
+        tabla = ax.table(
+            cellText=df_bloque.values,
+            colLabels=df_bloque.columns,
+            loc="upper left",
+            cellLoc="center",
+        )
+        tabla.auto_set_font_size(False)
+        tabla.set_fontsize(8)
+        tabla.scale(1, 1.3)
+        pdf.savefig(fig, bbox_inches="tight")
+        plt.close(fig)
 
 
 def exportar_pdf(datos, ruta_archivo=None):
