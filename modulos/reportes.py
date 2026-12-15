@@ -15,7 +15,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import pandas as pd
 
 import basededatos
-from ui.estilos import C, FONT_VALUE, boton_primario, card
+from interfaz.estilos import C, FONT_VALUE, boton_primario, card
 
 
 def recopilar_datos_reporte(inventario=True, historial=True, produccion=True, graficas=True):

@@ -9,7 +9,7 @@ from datetime import datetime
 from tkinter import messagebox, ttk
 
 import basededatos
-from ui.estilos import C, FONT_BTN, FONT_LABEL, FONT_VALUE
+from interfaz.estilos import C, FONT_BTN, FONT_LABEL, FONT_VALUE
 
 def abrir_formulario(tabla_principal):
     ventana_registro = tk.Toplevel()

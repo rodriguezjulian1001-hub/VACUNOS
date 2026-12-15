@@ -1,7 +1,7 @@
 import os
 import tkinter as tk
 
-from ui.estilos import C
+from interfaz.estilos import C
 
 def poner_fondo_ventana(ventana):
     ruta_fondo = os.path.join(os.path.dirname(os.path.dirname(__file__)), "img", "fondo.jpg")

@@ -2,18 +2,18 @@ import os
 import tkinter as tk
 
 import basededatos
-from ui.estilos import C
-from ui.fondo import poner_fondo_ventana
-from secciones.configuracion import (
+from interfaz.estilos import C
+from interfaz.fondo import poner_fondo_ventana
+from modulos.configuracion import (
     aplicar_tema,
     cargar_preferencias,
     mostrar_configuracion,
 )
-from secciones.formulario import abrir_formulario
-from secciones.resumen import mostrar_resumen
-from secciones.registrar_animal import mostrar_inventario
-from secciones.hoja_clinica import mostrar_hoja_clinica
-from secciones.reportes import mostrar_reportes
+from modulos.registrar_animal import abrir_formulario
+from modulos.resumen import mostrar_resumen
+from modulos.inventario import mostrar_inventario
+from modulos.hoja_clinica import mostrar_hoja_clinica
+from modulos.reportes import mostrar_reportes
 
 def menu():
     aplicar_tema(cargar_preferencias()["tema"])

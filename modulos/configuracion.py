@@ -10,7 +10,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox
 
-from ui.estilos import C, boton_primario, card, combo_moderno, pill_label
+from interfaz.estilos import C, boton_primario, card, combo_moderno, pill_label
 
 
 RUTA_CONFIGURACION = (

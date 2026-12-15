@@ -8,7 +8,7 @@ from tkinter import messagebox, ttk
 
 
 import basededatos
-from ui.estilos import C, FONT_TITLE, FONT_VALUE
+from interfaz.estilos import C, FONT_TITLE, FONT_VALUE
 
 def mostrar_inventario(contenedor):
     for widget in contenedor.winfo_children():

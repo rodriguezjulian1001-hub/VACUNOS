@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 import basededatos
-from ui.estilos import (
+from interfaz.estilos import (
     C, FONT_VALUE, boton_primario, campo_label, card, combo_moderno,
     entrada_moderna, pill_label, texto_moderno, tipo_a_color,
 )

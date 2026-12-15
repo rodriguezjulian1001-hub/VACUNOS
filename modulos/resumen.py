@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 import basededatos
-from ui.estilos import C, FONT_VALUE
+from interfaz.estilos import C, FONT_VALUE
 
 def mostrar_resumen(contenedor):
     for widget in contenedor.winfo_children():
