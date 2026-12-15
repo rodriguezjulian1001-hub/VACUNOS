@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 
-# Paleta, tipograf?as y componentes visuales compartidos.
+# Paleta, fuentes y componentes visuales compartidos.
 
 C = {
     "bg_page"      : "#f0f4f1",

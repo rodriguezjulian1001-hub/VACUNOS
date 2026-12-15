@@ -4,12 +4,18 @@ import tkinter as tk
 import basededatos
 from ui.estilos import C
 from ui.fondo import poner_fondo_ventana
+from secciones.configuracion import (
+    aplicar_tema,
+    cargar_preferencias,
+    mostrar_configuracion,
+)
 from secciones.formulario import abrir_formulario
 from secciones.resumen import mostrar_resumen
 from secciones.registrar_animal import mostrar_inventario
 from secciones.reportes import mostrar_reportes
 
 def menu():
+    aplicar_tema(cargar_preferencias()["tema"])
     basededatos.crear_tablas()
     ventana = tk.Tk()
     ventana.withdraw()
@@ -70,7 +76,7 @@ def menu():
     crear_boton_menu("🐄  Inventario de Ganado", lambda: mostrar_inventario(area_trabajo))
     crear_boton_menu("➕  Registrar Animal", lambda: abrir_formulario(mostrar_inventario(area_trabajo)))
     crear_boton_menu("📂  Reportes (PDF)", lambda: mostrar_reportes(area_trabajo))
-    crear_boton_menu("⚙️  Configuración", None)
+    crear_boton_menu("⚙️  Configuración", lambda: mostrar_configuracion(area_trabajo))
 
     mostrar_resumen(area_trabajo)
     ventana.deiconify()

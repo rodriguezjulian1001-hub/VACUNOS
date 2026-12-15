@@ -1,3 +1,8 @@
+"""Ventana emergente para el registro de nuevos animales en VACUNOS.
+
+Incluye validación de campos obligatorios, prevención de aretes duplicados,
+ajuste de estados según el sexo y actualización de la tabla principal.
+"""
 import tkinter as tk
 from datetime import datetime
 from tkinter import messagebox, ttk
