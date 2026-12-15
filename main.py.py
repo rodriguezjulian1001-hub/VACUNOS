@@ -12,6 +12,7 @@ from secciones.configuracion import (
 from secciones.formulario import abrir_formulario
 from secciones.resumen import mostrar_resumen
 from secciones.registrar_animal import mostrar_inventario
+from secciones.hoja_clinica import mostrar_hoja_clinica
 from secciones.reportes import mostrar_reportes
 
 def menu():
@@ -74,6 +75,7 @@ def menu():
 
     crear_boton_menu("📊  Resumen General", lambda: mostrar_resumen(area_trabajo))
     crear_boton_menu("🐄  Inventario de Ganado", lambda: mostrar_inventario(area_trabajo))
+    crear_boton_menu("🩺  Hoja Clínica", lambda: mostrar_hoja_clinica(area_trabajo))
     crear_boton_menu("➕  Registrar Animal", lambda: abrir_formulario(mostrar_inventario(area_trabajo)))
     crear_boton_menu("📂  Reportes (PDF)", lambda: mostrar_reportes(area_trabajo))
     crear_boton_menu("⚙️  Configuración", lambda: mostrar_configuracion(area_trabajo))
