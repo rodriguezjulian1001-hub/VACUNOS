@@ -1,5 +1,8 @@
-"""Apartado de configuración general de VACUNOS
-Gestiona las preferencias y ajustes de la aplicación .
+"""Módulo de configuración general de VACUNOS.
+
+Carga y guarda preferencias persistentes en un archivo JSON dentro del directorio
+de usuario (por ejemplo, tema claro u oscuro al iniciar la aplicación), actualiza
+el diccionario de colores activo y muestra el apartado de ajustes y notificaciones.
 """
 import json
 import os

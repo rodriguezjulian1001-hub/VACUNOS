@@ -1,7 +1,8 @@
-"""Ventana emergente para el registro de nuevos animales en VACUNOS.
+"""Ventana modal para registrar un nuevo animal en VACUNOS.
 
-Incluye validación de campos obligatorios, prevención de aretes duplicados,
-ajuste de estados según el sexo y actualización de la tabla principal.
+Construye el formulario de captura con validación de campos obligatorios, control
+de aretes duplicados en base de datos, ajuste dinámico de estados según el sexo
+y actualización de la tabla de inventario al guardar.
 """
 import tkinter as tk
 from datetime import datetime
@@ -188,7 +189,7 @@ def abrir_formulario(tabla_principal):
             peso_val = float(peso_str)
             if peso_val <= 0:
                 raise ValueError
-        except:
+        except ValueError:
             messagebox.showwarning("Atención", "Peso debe ser un número positivo (ej: 450.5).")
             return
 
