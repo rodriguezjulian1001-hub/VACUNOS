@@ -77,14 +77,45 @@ def menu():
         btn.pack(fill="x", pady=1)
         return btn
 
-    crear_boton_menu("📊  Resumen General", lambda: mostrar_resumen(area_trabajo))
-    crear_boton_menu("🐄  Inventario de Ganado", lambda: mostrar_inventario(area_trabajo))
-    crear_boton_menu("🩺  Hoja Clínica", lambda: mostrar_hoja_clinica(area_trabajo))
-    crear_boton_menu("➕  Registrar Animal", lambda: abrir_formulario(mostrar_inventario(area_trabajo)))
-    crear_boton_menu("📂  Reportes (PDF)", lambda: mostrar_reportes(area_trabajo))
-    crear_boton_menu("⚙️  Configuración", lambda: mostrar_configuracion(area_trabajo))
+    botones_menu = []
+
+    def seleccionar_boton(btn_activo):
+        """Resalta la opción activa y restaura el aspecto de las demás."""
+        for btn in botones_menu:
+            btn.config(
+                bg=C["sidebar_btn"],
+                fg="white",
+                activebackground=C["accent"],
+            )
+        btn_activo.config(
+            bg=C.get("sidebar_btn_active", C["accent"]),
+            fg=C.get("sidebar_btn_active_fg", "white"),
+            activebackground=C.get("sidebar_btn_active", C["accent"]),
+        )
+
+    def crear_accion(texto, vista):
+        def ejecutar():
+            seleccionar_boton(btn)
+            vista()
+        btn = crear_boton_menu(texto, ejecutar)
+        botones_menu.append(btn)
+        return btn
+
+    btn = crear_accion(
+        "📊  Resumen General",
+        lambda: mostrar_resumen(area_trabajo),
+    )
+    crear_accion("🐄  Inventario de Ganado", lambda: mostrar_inventario(area_trabajo))
+    crear_accion("🩺  Hoja Clínica", lambda: mostrar_hoja_clinica(area_trabajo))
+    crear_accion(
+        "➕  Registrar Animal",
+        lambda: abrir_formulario(mostrar_inventario(area_trabajo)),
+    )
+    crear_accion("📂  Reportes (PDF)", lambda: mostrar_reportes(area_trabajo))
+    crear_accion("⚙️  Configuración", lambda: mostrar_configuracion(area_trabajo))
 
     mostrar_resumen(area_trabajo)
+    seleccionar_boton(btn)
     ventana.deiconify()
     ventana.mainloop()
 

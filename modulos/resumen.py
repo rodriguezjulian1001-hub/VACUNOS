@@ -72,7 +72,12 @@ def mostrar_resumen(contenedor):
         bg=C["bg_page"],
         fg=C["text_title"],
     ).pack(side="left")
-    fecha_hoy = datetime.now().strftime("%d de %B, %Y")
+    meses = (
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+    )
+    ahora = datetime.now()
+    fecha_hoy = f"{ahora.day} de {meses[ahora.month - 1]} de {ahora.year}"
     tk.Label(
         tit,
         text=fecha_hoy,
@@ -293,6 +298,29 @@ def mostrar_resumen(contenedor):
         highlightthickness=1,
     )
     ent_notas.grid(row=1, column=2, sticky="ew", pady=(4, 0), ipady=5)
+    placeholder_notas = "Ej: Ordeño de la mañana"
+    notas_modificadas = {"valor": False}
+
+    def mostrar_placeholder_notas(event=None):
+        if not ent_notas.get():
+            ent_notas.insert(0, placeholder_notas)
+            ent_notas.config(fg=C["text_sub"])
+
+    def limpiar_placeholder_notas(event=None):
+        if ent_notas.get() == placeholder_notas:
+            ent_notas.delete(0, tk.END)
+            ent_notas.config(fg=C["text_title"])
+
+    def marcar_nota_modificada(event=None):
+        if ent_notas.get() != placeholder_notas:
+            notas_modificadas["valor"] = True
+            ent_notas.config(fg=C["text_title"])
+
+    ent_notas.insert(0, placeholder_notas)
+    ent_notas.config(fg=C["text_sub"])
+    ent_notas.bind("<FocusIn>", limpiar_placeholder_notas)
+    ent_notas.bind("<FocusOut>", mostrar_placeholder_notas)
+    ent_notas.bind("<Key>", marcar_nota_modificada)
 
     acciones_frame = tk.Frame(prod_inner, bg=C["bg_card"])
     acciones_frame.pack(fill="x", pady=(0, 8))
@@ -415,6 +443,13 @@ def mostrar_resumen(contenedor):
         else:
             for a in animales:
                 arete, raza, estado, sexo, crias = a
+                gestacion = (
+                    "En gestación"
+                    if sexo == "Hembra"
+                    and estado
+                    and estado.lower() in ("gestación", "gestacion")
+                    else "No gestante"
+                )
                 es_critico = estado in ("Crítico", "Critico")
                 color_pill = C["danger_fg"] if es_critico else "#c0392b"
                 bg_row = C.get("pill_red_bg", C["bg_input"]) if es_critico else C.get("pill_amber_bg", C["bg_input"])
@@ -427,9 +462,12 @@ def mostrar_resumen(contenedor):
                 r.pack(fill="x", pady=3)
                 inner_r = tk.Frame(r, bg=bg_row, padx=12, pady=6)
                 inner_r.pack(fill="x")
+                info_animal = f"🐄  Arete: {arete}  ({raza})  · {sexo}"
+                if sexo == "Hembra":
+                    info_animal += f"  · {gestacion}"
                 tk.Label(
                     inner_r,
-                    text=f"🐄  Arete: {arete}  ({raza})  · {sexo}",
+                    text=info_animal,
                     font=("Segoe UI", 10, "bold"),
                     bg=bg_row,
                     fg=C["text_title"],
@@ -460,7 +498,13 @@ def mostrar_resumen(contenedor):
         else:
             hdr = tk.Frame(crias_container, bg=C["bg_page"])
             hdr.pack(fill="x", pady=(0, 4))
-            for col, w in [("Arete", 12), ("Raza", 16), ("Crías", 8), ("Estado", 12)]:
+            for col, w in [
+                ("Arete", 12),
+                ("Raza", 16),
+                ("Crías", 8),
+                ("Estado", 12),
+                ("Gestación", 16),
+            ]:
                 tk.Label(
                     hdr,
                     text=col.upper(),
@@ -486,7 +530,18 @@ def mostrar_resumen(contenedor):
                     fill="y",
                     padx=(0, 10),
                 )
-                for val, width in [(arete, 12), (raza or "—", 16), (str(n_crias), 8), (estado, 12)]:
+                estado_gestacion = (
+                    "En gestación"
+                    if estado and estado.lower() in ("gestación", "gestacion")
+                    else "No gestante"
+                )
+                for val, width in [
+                    (arete, 12),
+                    (raza or "—", 16),
+                    (str(n_crias), 8),
+                    (estado, 12),
+                    (estado_gestacion, 16),
+                ]:
                     tk.Label(
                         inner_r,
                         text=val,
@@ -515,10 +570,15 @@ def mostrar_resumen(contenedor):
             messagebox.showwarning("Atención", "Litros debe ser un número positivo.")
             return
         notas = ent_notas.get().strip()
+        if notas == placeholder_notas or not notas_modificadas["valor"]:
+            notas = ""
         if basededatos.registrar_produccion_animal(id_animal, litros, notas):
             messagebox.showinfo("Éxito", "Producción registrada.")
             ent_litros.delete(0, tk.END)
             ent_notas.delete(0, tk.END)
+            notas_modificadas["valor"] = False
+            ent_notas.insert(0, placeholder_notas)
+            ent_notas.config(fg=C["text_sub"])
             refrescar_tarjetas()
             cargar_ultimos_registros()
             cargar_alertas()

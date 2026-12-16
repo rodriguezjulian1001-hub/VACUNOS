@@ -48,6 +48,8 @@ C = {
     "crias_header_fg": "#ffffff",
     "sidebar": "#2c3e50",
     "sidebar_btn": "#34495e",
+    "sidebar_btn_active": "#27ae60",
+    "sidebar_btn_active_fg": "#ffffff",
 }
 
 # Fuentes tipográficas compartidas entre vistas y componentes
