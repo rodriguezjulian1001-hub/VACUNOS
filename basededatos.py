@@ -310,7 +310,9 @@ def obtener_criticos_y_tratamiento():
         cur.execute("""
             SELECT arete, raza, estado, sexo, crias FROM animales
             WHERE estado IN ('Tratamiento','Crítico','Critico')
-            ORDER BY estado DESC
+            ORDER BY
+                CASE WHEN estado IN ('Crítico', 'Critico') THEN 0 ELSE 1 END,
+                arete
         """)
         datos = cur.fetchall()
         conn.close()

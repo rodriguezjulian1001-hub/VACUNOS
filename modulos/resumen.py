@@ -156,10 +156,15 @@ def mostrar_resumen(contenedor):
     row1 = tk.Frame(tarjetas_frame, bg=C["bg_page"])
     row1.pack(fill="x", pady=2)
     tarjetas_valores["total"] = crear_tarjeta(
-        row1, "Total Animales", datos["total"], "en el hato", "#2980b9", "🐄"
+        row1, "Total Animales", datos["total"], "en el hato", C["metric_blue"], "🐄"
     )
     tarjetas_valores["gestacion"] = crear_tarjeta(
-        row1, "En Gestación", datos["gestacion"], "hembras preñadas", "#8e44ad", "🐮"
+        row1,
+        "En Gestación",
+        datos["gestacion"],
+        "hembras preñadas",
+        C["metric_purple"],
+        "🐮",
     )
     tarjetas_valores["saludables"] = crear_tarjeta(
         row1, "Saludables", datos["saludables"], "sin problemas", C["accent"], "✅"
@@ -169,7 +174,7 @@ def mostrar_resumen(contenedor):
         "Alertas Activas",
         datos["criticos"] + datos["tratamiento"],
         "crítico + tratamiento",
-        C["danger_fg"],
+        C["metric_red"],
         "⚠️",
     )
 
@@ -181,7 +186,7 @@ def mostrar_resumen(contenedor):
         "Producción Hoy",
         f"{datos['prod_hoy']:.1f} L",
         "litros registrados hoy",
-        "#16a085",
+        C["metric_teal"],
         "🥛",
     )
     tarjetas_valores["hembras_c"] = crear_tarjeta(
@@ -189,7 +194,7 @@ def mostrar_resumen(contenedor):
         "Hembras con Crías",
         datos["hembras_c"],
         f"{datos['total_crias']} crías en total",
-        "#d35400",
+        C["metric_orange"],
         "🐄",
     )
     tarjetas_valores["tratamiento"] = crear_tarjeta(
@@ -197,7 +202,7 @@ def mostrar_resumen(contenedor):
         "En Tratamiento",
         datos["tratamiento"],
         "bajo atención médica",
-        "#c0392b",
+        C["metric_red"],
         "💊",
     )
     tarjetas_valores["machos_hembras"] = crear_tarjeta(
@@ -205,7 +210,7 @@ def mostrar_resumen(contenedor):
         "Machos / Hembras",
         f"{datos['machos']}/{datos['hembras']}",
         "distribución del hato",
-        "#7f8c8d",
+        C["metric_neutral"],
         "⚖️",
     )
 
