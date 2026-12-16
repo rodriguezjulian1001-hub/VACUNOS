@@ -1,1 +1,1 @@
-"""Elementos visuales reutilizables de la aplicaci?n."""
+"""Secciones funcionales de VACUNOS."""

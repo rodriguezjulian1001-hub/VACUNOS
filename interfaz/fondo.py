@@ -1,7 +1,12 @@
+"""
+Carga la imagen de fondo desde la carpeta img, aplica desenfoque
+y mezcla el color de página activo, ajustándose al tamaño de la ventana.
+"""
 import os
 import tkinter as tk
 
 from interfaz.estilos import C
+
 
 def poner_fondo_ventana(ventana):
     ruta_fondo = os.path.join(os.path.dirname(os.path.dirname(__file__)), "img", "fondo.jpg")
