@@ -17,7 +17,7 @@ from interfaz.estilos import (
 )
 
 
-def mostrar_hoja_clinica(contenedor):
+def mostrar_hoja_clinica(contenedor, filtro_arete=None, abrir_detalle=False):
     for widget in contenedor.winfo_children():
         widget.destroy()
 
@@ -134,6 +134,24 @@ def mostrar_hoja_clinica(contenedor):
         abrir_seleccionado,
     )
     cargar_datos_tabla()
+    if filtro_arete:
+        ent_buscar.delete(0, tk.END)
+        ent_buscar.insert(0, filtro_arete)
+        cargar_datos_tabla(filtro_arete)
+        coincidencias = tabla.get_children()
+        coincidente = next(
+            (
+                item for item in coincidencias
+                if str(tabla.item(item, "values")[1]) == str(filtro_arete)
+            ),
+            coincidencias[0] if coincidencias else None,
+        )
+        if coincidente:
+            tabla.selection_set(coincidente)
+            tabla.focus(coincidente)
+            tabla.see(coincidente)
+            if abrir_detalle:
+                abrir_seleccionado()
     return tabla
 
 

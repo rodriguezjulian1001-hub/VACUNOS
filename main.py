@@ -106,7 +106,7 @@ def menu():
         lambda: mostrar_resumen(area_trabajo),
     )
     crear_accion("🐄  Inventario de Ganado", lambda: mostrar_inventario(area_trabajo))
-    crear_accion("🩺  Hoja Clínica", lambda: mostrar_hoja_clinica(area_trabajo))
+    btn_hoja = crear_accion("🩺  Hoja Clínica", lambda: mostrar_hoja_clinica(area_trabajo))
     crear_accion(
         "➕  Registrar Animal",
         lambda: abrir_formulario(mostrar_inventario(area_trabajo)),
@@ -114,7 +114,15 @@ def menu():
     crear_accion("📂  Reportes (PDF)", lambda: mostrar_reportes(area_trabajo))
     crear_accion("⚙️  Configuración", lambda: mostrar_configuracion(area_trabajo))
 
-    mostrar_resumen(area_trabajo)
+    def abrir_hoja_desde_resumen(arete):
+        seleccionar_boton(btn_hoja)
+        mostrar_hoja_clinica(
+            area_trabajo,
+            filtro_arete=arete,
+            abrir_detalle=True,
+        )
+
+    mostrar_resumen(area_trabajo, abrir_hoja_desde_resumen)
     seleccionar_boton(btn)
     ventana.deiconify()
     ventana.mainloop()

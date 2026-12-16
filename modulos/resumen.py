@@ -13,7 +13,7 @@ import basededatos
 from interfaz.estilos import C, FONT_VALUE, aplicar_estilo_ttk
 
 
-def mostrar_resumen(contenedor):
+def mostrar_resumen(contenedor, abrir_hoja_clinica=None):
     aplicar_estilo_ttk()
     for widget in contenedor.winfo_children():
         widget.destroy()
@@ -408,6 +408,35 @@ def mostrar_resumen(contenedor):
     crias_container.pack(fill="x", padx=10, pady=6)
 
     # --- Funciones de actualización dinámica ---
+    def abrir_hoja_desde_resumen(arete):
+        """Abre Hoja Clínica para el arete seleccionado desde el resumen."""
+        if abrir_hoja_clinica:
+            abrir_hoja_clinica(arete)
+            return
+        # Alternativa para usos independientes del módulo de resumen.
+        from modulos.hoja_clinica import mostrar_hoja_clinica
+        mostrar_hoja_clinica(
+            contenedor,
+            filtro_arete=arete,
+            abrir_detalle=True,
+        )
+
+    def vincular_doble_clic_widget(widget, arete):
+        """Asocia el doble clic al widget y a sus etiquetas internas."""
+        widget.bind("<Double-Button-1>", lambda event: abrir_hoja_desde_resumen(arete))
+        for hijo in widget.winfo_children():
+            vincular_doble_clic_widget(hijo, arete)
+
+    def abrir_hoja_desde_registro(event=None):
+        seleccion = tabla_registros.selection()
+        if not seleccion:
+            return
+        valores = tabla_registros.item(seleccion[0], "values")
+        if valores:
+            abrir_hoja_desde_resumen(str(valores[0]))
+
+    tabla_registros.bind("<Double-Button-1>", abrir_hoja_desde_registro)
+
     def refrescar_tarjetas():
         d = obtener_datos()
         tarjetas_valores["total"].config(text=str(d["total"]))
@@ -481,6 +510,7 @@ def mostrar_resumen(contenedor):
                     padx=8,
                     pady=2,
                 ).pack(side="right")
+                vincular_doble_clic_widget(r, str(arete))
 
     def cargar_hembras_crias():
         for w in crias_container.winfo_children():
@@ -498,13 +528,21 @@ def mostrar_resumen(contenedor):
         else:
             hdr = tk.Frame(crias_container, bg=C["bg_page"])
             hdr.pack(fill="x", pady=(0, 4))
-            for col, w in [
+            encabezados = [
                 ("Arete", 12),
                 ("Raza", 16),
                 ("Crías", 8),
                 ("Estado", 12),
                 ("Gestación", 16),
-            ]:
+            ]
+            anchos = [18, 96, 128, 64, 96, 128]
+            for indice, ancho in enumerate(anchos):
+                hdr.grid_columnconfigure(
+                    indice,
+                    minsize=ancho,
+                    uniform="crias-columnas",
+                )
+            for indice, (col, w) in enumerate(encabezados, start=1):
                 tk.Label(
                     hdr,
                     text=col.upper(),
@@ -513,7 +551,7 @@ def mostrar_resumen(contenedor):
                     fg=C["text_sub"],
                     width=w,
                     anchor="w",
-                ).pack(side="left")
+                ).grid(row=0, column=indice, sticky="w")
             for a in hembras_lista:
                 arete, raza, n_crias, estado = a
                 r = tk.Frame(
@@ -525,23 +563,31 @@ def mostrar_resumen(contenedor):
                 r.pack(fill="x", pady=2)
                 inner_r = tk.Frame(r, bg=C["crias_bg"], padx=10, pady=6)
                 inner_r.pack(fill="x")
-                tk.Frame(inner_r, bg=C["crias_accent"], width=3).pack(
-                    side="left",
-                    fill="y",
-                    padx=(0, 10),
-                )
+                for indice, ancho in enumerate(anchos):
+                    inner_r.grid_columnconfigure(
+                        indice,
+                        minsize=ancho,
+                        uniform="crias-columnas",
+                    )
+                tk.Frame(
+                    inner_r,
+                    bg=C["crias_accent"],
+                    width=3,
+                    height=24,
+                ).grid(row=0, column=0, sticky="ns", padx=(0, 10))
                 estado_gestacion = (
                     "En gestación"
                     if estado and estado.lower() in ("gestación", "gestacion")
                     else "No gestante"
                 )
-                for val, width in [
+                valores_columna = [
                     (arete, 12),
                     (raza or "—", 16),
                     (str(n_crias), 8),
                     (estado, 12),
                     (estado_gestacion, 16),
-                ]:
+                ]
+                for indice, (val, width) in enumerate(valores_columna, start=1):
                     tk.Label(
                         inner_r,
                         text=val,
@@ -550,7 +596,8 @@ def mostrar_resumen(contenedor):
                         bg=C["crias_bg"],
                         fg=C["text_title"],
                         anchor="w",
-                    ).pack(side="left")
+                    ).grid(row=0, column=indice, sticky="w")
+                vincular_doble_clic_widget(r, str(arete))
 
     def guardar_produccion():
         sel = combo_animal.get()
