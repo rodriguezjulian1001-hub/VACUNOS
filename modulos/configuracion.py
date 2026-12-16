@@ -10,7 +10,14 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox
 
-from interfaz.estilos import C, boton_primario, card, combo_moderno, pill_label
+from interfaz.estilos import (
+    C,
+    aplicar_estilo_ttk,
+    boton_primario,
+    card,
+    combo_moderno,
+    pill_label,
+)
 
 
 RUTA_CONFIGURACION = (
@@ -21,33 +28,37 @@ RUTA_CONFIGURACION = (
 PALETA_CLARA = C.copy()
 PALETA_OSCURA = {
     **PALETA_CLARA,
-    "bg_page": "#1b241e",
-    "bg_card": "#253129",
-    "bg_input": "#303e34",
-    "header_dark": "#14271d",
-    "header_mid": "#24543b",
-    "accent": "#65d394",
-    "accent_hover": "#79dfa5",
-    "accent_fg": "#123020",
-    "border": "#425248",
-    "text_title": "#f1f5f2",
-    "text_sub": "#c0cdc4",
-    "pill_green_bg": "#1d3b2a",
-    "pill_green_fg": "#a4e7b9",
-    "pill_blue_bg": "#1d3043",
-    "pill_blue_fg": "#a8d1ff",
-    "pill_amber_bg": "#44351f",
-    "pill_amber_fg": "#f2cd84",
-    "pill_red_bg": "#452729",
-    "pill_red_fg": "#ffb1b1",
-    "retiro_bg": "#1d3b2a",
-    "retiro_fg": "#a4e7b9",
-    "retiro_border": "#477b59",
-    "info_bg": "#1b2c3a",
-    "info_fg": "#a8d1ff",
-    "info_border": "#35516b",
-    "sidebar": "#14201a",
-    "sidebar_btn": "#25352b",
+    "bg_page": "#171e19",
+    "bg_card": "#202923",
+    "bg_input": "#29342d",
+    "header_dark": "#121b15",
+    "header_mid": "#315942",
+    "accent": "#8bc49a",
+    "accent_hover": "#9dd2aa",
+    "accent_fg": "#142019",
+    "border": "#354239",
+    "text_title": "#eaf0ea",
+    "text_sub": "#b1bdb3",
+    "pill_green_bg": "#25382b",
+    "pill_green_fg": "#b6d8bc",
+    "pill_blue_bg": "#25333c",
+    "pill_blue_fg": "#b6cad7",
+    "pill_amber_bg": "#3a3325",
+    "pill_amber_fg": "#e1c98f",
+    "pill_red_bg": "#3b2929",
+    "pill_red_fg": "#e4b0ae",
+    "retiro_bg": "#25382b",
+    "retiro_fg": "#b6d8bc",
+    "retiro_border": "#506b56",
+    "info_bg": "#24313a",
+    "info_fg": "#b6cad7",
+    "info_border": "#3a4b57",
+    "crias_bg": "#382a20",
+    "crias_accent": "#e6a15c",
+    "crias_header": "#70401f",
+    "crias_header_fg": "#fff4e8",
+    "sidebar": "#121a15",
+    "sidebar_btn": "#202b24",
 }
 TEMAS = {
     "claro": PALETA_CLARA,
@@ -87,6 +98,7 @@ def aplicar_tema(tema):
 
 
 def mostrar_configuracion(contenedor):
+    aplicar_estilo_ttk()
     for widget in contenedor.winfo_children():
         widget.destroy()
 

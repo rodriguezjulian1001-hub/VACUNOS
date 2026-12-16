@@ -10,10 +10,11 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 import basededatos
-from interfaz.estilos import C, FONT_VALUE
+from interfaz.estilos import C, FONT_VALUE, aplicar_estilo_ttk
 
 
 def mostrar_resumen(contenedor):
+    aplicar_estilo_ttk()
     for widget in contenedor.winfo_children():
         widget.destroy()
 
@@ -230,55 +231,55 @@ def mostrar_resumen(contenedor):
     hembras = basededatos.obtener_hembras()
     if not hembras:
         hembras = [("No hay hembras", 0)]
-    sel_frame = tk.Frame(prod_inner, bg=C["bg_card"])
-    sel_frame.pack(fill="x", pady=5)
+    form_frame = tk.Frame(prod_inner, bg=C["bg_card"])
+    form_frame.pack(fill="x", pady=(0, 8))
+    form_frame.columnconfigure(0, weight=2)
+    form_frame.columnconfigure(1, weight=1)
+    form_frame.columnconfigure(2, weight=3)
     tk.Label(
-        sel_frame,
+        form_frame,
         text="Animal:",
         font=("Segoe UI", 10),
         bg=C["bg_card"],
         fg=C["text_sub"],
-    ).pack(side="left")
-    combo_animal = ttk.Combobox(
-        sel_frame,
-        values=[f"{a[1]} (ID:{a[0]})" for a in hembras],
-        font=("Segoe UI", 10),
-        state="readonly",
-        width=25,
-    )
-    combo_animal.pack(side="left", padx=10)
-    if hembras and hembras[0][0] != 0:
-        combo_animal.current(0)
-
-    entry_frame = tk.Frame(prod_inner, bg=C["bg_card"])
-    entry_frame.pack(fill="x", pady=8)
+    ).grid(row=0, column=0, sticky="w", padx=(0, 12))
     tk.Label(
-        entry_frame,
+        form_frame,
         text="Litros *:",
         font=("Segoe UI", 10),
         bg=C["bg_card"],
         fg=C["text_sub"],
-    ).pack(side="left")
+    ).grid(row=0, column=1, sticky="w", padx=(0, 12))
+    tk.Label(
+        form_frame,
+        text="Notas:",
+        font=("Segoe UI", 10),
+        bg=C["bg_card"],
+        fg=C["text_sub"],
+    ).grid(row=0, column=2, sticky="w")
+    combo_animal = ttk.Combobox(
+        form_frame,
+        values=[f"{a[1]} (ID:{a[0]})" for a in hembras],
+        font=FONT_VALUE,
+        state="readonly",
+        style="Modern.TCombobox",
+    )
+    combo_animal.grid(row=1, column=0, sticky="ew", padx=(0, 12), pady=(4, 0))
+    if hembras and hembras[0][0] != 0:
+        combo_animal.current(0)
+
     ent_litros = tk.Entry(
-        entry_frame,
+        form_frame,
         font=("Segoe UI", 12),
-        width=8,
         bg=C["bg_input"],
         fg=C["text_title"],
         relief="flat",
         highlightbackground=C["border"],
         highlightthickness=1,
     )
-    ent_litros.pack(side="left", padx=10, ipady=5)
-    tk.Label(
-        entry_frame,
-        text="Notas:",
-        font=("Segoe UI", 10),
-        bg=C["bg_card"],
-        fg=C["text_sub"],
-    ).pack(side="left", padx=(20, 0))
+    ent_litros.grid(row=1, column=1, sticky="ew", padx=(0, 12), pady=(4, 0), ipady=5)
     ent_notas = tk.Entry(
-        entry_frame,
+        form_frame,
         font=("Segoe UI", 11),
         bg=C["bg_input"],
         fg=C["text_title"],
@@ -286,10 +287,12 @@ def mostrar_resumen(contenedor):
         highlightbackground=C["border"],
         highlightthickness=1,
     )
-    ent_notas.pack(side="left", padx=10, fill="x", expand=True, ipady=5)
+    ent_notas.grid(row=1, column=2, sticky="ew", pady=(4, 0), ipady=5)
 
+    acciones_frame = tk.Frame(prod_inner, bg=C["bg_card"])
+    acciones_frame.pack(fill="x", pady=(0, 8))
     btn_guardar = tk.Button(
-        prod_inner,
+        acciones_frame,
         text="💾  Registrar Producción",
         font=("Segoe UI", 10, "bold"),
         bg=C["accent"],
@@ -299,7 +302,7 @@ def mostrar_resumen(contenedor):
         activebackground=C["accent_hover"],
         bd=0,
     )
-    btn_guardar.pack(pady=10, ipady=6, padx=20)
+    btn_guardar.pack(side="right", ipady=7, ipadx=14)
 
     # Tabla de últimos registros de producción
     tabla_frame = tk.Frame(prod_inner, bg=C["bg_card"])
@@ -313,27 +316,6 @@ def mostrar_resumen(contenedor):
     ).pack(anchor="w", pady=(0, 6))
     columnas = ("Arete", "Fecha", "Litros", "Notas")
     tabla_registros = ttk.Treeview(tabla_frame, columns=columnas, show="headings", height=5)
-    style = ttk.Style()
-    style.configure(
-        "Treeview",
-        font=("Segoe UI", 9),
-        rowheight=25,
-        background=C["bg_card"],
-        fieldbackground=C["bg_card"],
-        foreground=C["text_title"],
-    )
-    style.map(
-        "Treeview",
-        background=[("selected", C["header_mid"])],
-        foreground=[("selected", C["text_white"])],
-    )
-    style.configure(
-        "Treeview.Heading",
-        font=("Segoe UI", 9, "bold"),
-        background=C["bg_input"],
-        foreground=C["text_title"],
-        relief="flat",
-    )
     for col in columnas:
         tabla_registros.heading(col, text=col)
         tabla_registros.column(col, width=100 if col != "Notas" else 200, anchor="center")
@@ -350,7 +332,7 @@ def mostrar_resumen(contenedor):
         activebackground="#c0392b",
         bd=0,
     )
-    btn_eliminar.pack(pady=(6, 0), ipady=4, padx=10)
+    btn_eliminar.pack(anchor="e", pady=(8, 0), ipady=5, ipadx=10)
 
     # --- Alertas veterinarias ---
     alert_frame = tk.Frame(
@@ -376,7 +358,7 @@ def mostrar_resumen(contenedor):
     crias_frame = tk.Frame(
         sf,
         bg=C["bg_card"],
-        highlightbackground="#d35400",
+        highlightbackground=C["crias_accent"],
         highlightthickness=1,
         bd=0,
     )
@@ -385,8 +367,8 @@ def mostrar_resumen(contenedor):
         crias_frame,
         text="🐮   HEMBRAS CON CRÍAS",
         font=("Segoe UI", 11, "bold"),
-        bg="#d35400",
-        fg="white",
+        bg=C["crias_header"],
+        fg=C["crias_header_fg"],
         pady=10,
     ).pack(fill="x")
     crias_container = tk.Frame(crias_frame, bg=C["bg_card"])
@@ -487,20 +469,25 @@ def mostrar_resumen(contenedor):
                 arete, raza, n_crias, estado = a
                 r = tk.Frame(
                     crias_container,
-                    bg=C["bg_input"],
-                    highlightbackground=C["border"],
+                    bg=C["crias_bg"],
+                    highlightbackground=C["crias_accent"],
                     highlightthickness=1,
                 )
                 r.pack(fill="x", pady=2)
-                inner_r = tk.Frame(r, bg=C["bg_input"], padx=12, pady=6)
+                inner_r = tk.Frame(r, bg=C["crias_bg"], padx=10, pady=6)
                 inner_r.pack(fill="x")
+                tk.Frame(inner_r, bg=C["crias_accent"], width=3).pack(
+                    side="left",
+                    fill="y",
+                    padx=(0, 10),
+                )
                 for val, width in [(arete, 12), (raza or "—", 16), (str(n_crias), 8), (estado, 12)]:
                     tk.Label(
                         inner_r,
                         text=val,
                         font=FONT_VALUE,
                         width=width,
-                        bg=C["bg_input"],
+                        bg=C["crias_bg"],
                         fg=C["text_title"],
                         anchor="w",
                     ).pack(side="left")
@@ -526,7 +513,6 @@ def mostrar_resumen(contenedor):
         if basededatos.registrar_produccion_animal(id_animal, litros, notas):
             messagebox.showinfo("Éxito", "Producción registrada.")
             ent_litros.delete(0, tk.END)
-            ent_litros.insert(0, "0")
             ent_notas.delete(0, tk.END)
             refrescar_tarjetas()
             cargar_ultimos_registros()

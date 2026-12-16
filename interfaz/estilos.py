@@ -36,6 +36,10 @@ C = {
     "info_border": "#b5d4f4",
     "danger_bg": "#fcebeb",
     "danger_fg": "#a32d2d",
+    "crias_bg": "#fff2e5",
+    "crias_accent": "#c45b1a",
+    "crias_header": "#8f4315",
+    "crias_header_fg": "#ffffff",
     "sidebar": "#2c3e50",
     "sidebar_btn": "#34495e",
 }
@@ -229,8 +233,8 @@ def aplicar_estilo_ttk():
     # Configura filas y selección de las tablas Treeview
     style.configure(
         "Treeview",
-        background=C["bg_card"],
-        fieldbackground=C["bg_card"],
+        background=C["bg_page"],
+        fieldbackground=C["bg_page"],
         foreground=C["text_title"],
         bordercolor=C["border"],
         rowheight=28,
@@ -245,14 +249,15 @@ def aplicar_estilo_ttk():
     # Configura encabezados de columna en las tablas Treeview
     style.configure(
         "Treeview.Heading",
-        background=C["bg_input"],
-        foreground=C["text_title"],
+        background=C["header_dark"],
+        foreground=C["text_white"],
         bordercolor=C["border"],
         font=("Segoe UI", 9, "bold"),
+        padding=(8, 6),
     )
     style.map(
         "Treeview.Heading",
-        background=[("active", C["border"])],
+        background=[("active", C["header_mid"])],
     )
 
     # Configura el desplegable personalizado para estados normal y de solo lectura
