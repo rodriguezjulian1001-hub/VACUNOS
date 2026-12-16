@@ -1,3 +1,8 @@
+"""
+Inicializa y migra las tablas de animales, producción lechera, eventos de
+salud y catálogo de medicamentos, y centraliza las consultas y operaciones
+de lectura, registro y eliminación.
+"""
 import sqlite3
 from datetime import datetime
 
@@ -6,6 +11,7 @@ DB_NAME = "vacunos_ganado.db"
 def obtener_conexion():
     """Devuelve una conexión a la base de datos SQLite."""
     return sqlite3.connect(DB_NAME)
+
 
 def crear_tablas():
     """Crea todas las tablas necesarias si no existen."""
@@ -71,7 +77,7 @@ def crear_tablas():
         if col not in columnas_eventos:
             cursor.execute(sql)
 
-    # Catálogo de medicamentos (datos iniciales)
+    # Catálogo de medicamentos
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS medicamentos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -103,7 +109,6 @@ def crear_tablas():
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, medicamentos_iniciales)
 
-    # Tabla antigua de producción (compatibilidad)
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS produccion_leche (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -117,10 +122,7 @@ def crear_tablas():
     conexion.close()
     print("¡Base de datos lista y tablas creadas!")
 
-# ══════════════════════════════════════════════════════════
-#  CONSULTAS Y FUNCIONES
-# ══════════════════════════════════════════════════════════
-
+# Función para obtener el historial de eventos de salud de un animal específico
 def obtener_historial_animal(animal_id):
     conn = obtener_conexion()
     cur = conn.cursor()
@@ -129,6 +131,7 @@ def obtener_historial_animal(animal_id):
     conn.close()
     return datos
 
+# Función para obtener un resumen de eventos de salud por tipo para un animal específico
 def obtener_resumen_salud(id_animal):
     conn = obtener_conexion()
     cur = conn.cursor()
@@ -137,6 +140,7 @@ def obtener_resumen_salud(id_animal):
     conn.close()
     return resumen
 
+# Función para registrar un evento de salud completo
 def registrar_evento_completo(id_animal, tipo, descripcion, fecha, costo, dias_retiro, recordatorio):
     try:
         conn = obtener_conexion()
@@ -152,6 +156,7 @@ def registrar_evento_completo(id_animal, tipo, descripcion, fecha, costo, dias_r
         print(f"Error al registrar evento: {e}")
         return False
 
+# Función para contar el total de animales registrados
 def contar_total_animales():
     conn = obtener_conexion()
     cur = conn.cursor()
@@ -160,6 +165,7 @@ def contar_total_animales():
     conn.close()
     return res[0] if res else 0
 
+# Función para contar animales por estado
 def contar_por_estado(estado):
     conn = obtener_conexion()
     cur = conn.cursor()
@@ -168,6 +174,7 @@ def contar_por_estado(estado):
     conn.close()
     return res[0] if res else 0
 
+# Función para obtener todos los animales con un filtro opcional
 def obtener_todos_los_animales(filtro=""):
     conn = obtener_conexion()
     cur = conn.cursor()
@@ -179,6 +186,7 @@ def obtener_todos_los_animales(filtro=""):
     conn.close()
     return datos
 
+# Función para obtener hembras
 def obtener_hembras():
     conn = obtener_conexion()
     cur = conn.cursor()
@@ -187,6 +195,7 @@ def obtener_hembras():
     conn.close()
     return datos
 
+# Función para obtener la producción de leche de un animal específico
 def obtener_produccion_hoy():
     """Retorna litros totales registrados HOY (solo la fecha, sin importar la hora)."""
     try:
@@ -204,6 +213,7 @@ def obtener_produccion_hoy():
         print("Error en obtener_produccion_hoy:", e)
         return 0
 
+# Función para registrar la producción de leche de un animal específico
 def registrar_produccion_animal(animal_id, litros, notas=""):
     try:
         conn = obtener_conexion()
@@ -216,6 +226,7 @@ def registrar_produccion_animal(animal_id, litros, notas=""):
         print(f"Error al registrar producción: {e}")
         return False
 
+# Función para obtener los últimos registros de producción
 def obtener_ultimos_registros_produccion(limite=10):
     conn = obtener_conexion()
     cur = conn.cursor()
@@ -230,6 +241,7 @@ def obtener_ultimos_registros_produccion(limite=10):
     conn.close()
     return datos
 
+# Función para eliminar un registro de producción específico
 def eliminar_registro_produccion(registro_id):
     try:
         conn = obtener_conexion()
@@ -242,6 +254,7 @@ def eliminar_registro_produccion(registro_id):
         print(f"Error al eliminar registro: {e}")
         return False
 
+# Función para obtener la producción de leche de los últimos 7 días
 def obtener_produccion_semana():
     """Últimos 7 días de producción agrupados por fecha (sin hora)."""
     try:
@@ -257,9 +270,11 @@ def obtener_produccion_semana():
         datos = cur.fetchall()
         conn.close()
         return datos
-    except:
+    except Exception as e:
+        print("Error en obtener_produccion_semana:", e)
         return []
 
+# Función para contar hembras con crías y el total de crías
 def contar_hembras_con_crias():
     try:
         conn = obtener_conexion()
@@ -270,9 +285,11 @@ def contar_hembras_con_crias():
         total = cur.fetchone()[0] or 0
         conn.close()
         return val, total
-    except:
+    except Exception as e:
+        print("Error en contar_hembras_con_crias:", e)
         return 0, 0
 
+# Función para obtener hembras específicas con crías y sus detalles
 def obtener_hembras_con_crias():
     try:
         conn = obtener_conexion()
@@ -281,9 +298,11 @@ def obtener_hembras_con_crias():
         datos = cur.fetchall()
         conn.close()
         return datos
-    except:
+    except Exception as e:
+        print("Error en obtener_hembras_con_crias:", e)
         return []
 
+# Función para obtener animales en estado crítico o en tratamiento
 def obtener_criticos_y_tratamiento():
     try:
         conn = obtener_conexion()
@@ -296,9 +315,11 @@ def obtener_criticos_y_tratamiento():
         datos = cur.fetchall()
         conn.close()
         return datos
-    except:
+    except Exception as e:
+        print("Error en obtener_criticos_y_tratamiento:", e)
         return []
 
+# Función para contar animales por sexo
 def contar_por_estado_sexo(sexo):
     try:
         conn = obtener_conexion()
@@ -307,9 +328,11 @@ def contar_por_estado_sexo(sexo):
         val = cur.fetchone()[0]
         conn.close()
         return val or 0
-    except:
+    except Exception as e:
+        print("Error en contar_por_estado_sexo:", e)
         return 0
 
+# Función para eliminar un animal y sus registros asociados
 def eliminar_animal(id_animal):
     """Borra el animal, sus eventos de salud y su producción registrada."""
     conn = obtener_conexion()
