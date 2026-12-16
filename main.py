@@ -1,3 +1,6 @@
+"""Configura el ícono, el fondo
+y la barra lateral de navegación, y conecta las vistas de la aplicación.
+"""
 import os
 import tkinter as tk
 
@@ -15,12 +18,13 @@ from modulos.inventario import mostrar_inventario
 from modulos.hoja_clinica import mostrar_hoja_clinica
 from modulos.reportes import mostrar_reportes
 
+
 def menu():
     aplicar_tema(cargar_preferencias()["tema"])
     basededatos.crear_tablas()
     ventana = tk.Tk()
     ventana.withdraw()
-    # Icono de la aplicación
+    # Icono de VACUNOS.
     try:
         ruta_icono = os.path.join(os.path.dirname(__file__), "img", "ico.png")
         icono = tk.PhotoImage(file=ruta_icono)
@@ -39,7 +43,7 @@ def menu():
     logo_frame = tk.Frame(sidebar, bg=C["header_dark"], pady=20)
     logo_frame.pack(fill="x")
 
-    # Imagen de identidad (vaca) o emoji si no existe
+    # Imagen de logo lateral Vacunos.
     ruta_imagen_lateral = os.path.join(os.path.dirname(__file__), "img", "vacunos.png")
     if os.path.exists(ruta_imagen_lateral):
         try:
@@ -55,7 +59,7 @@ def menu():
     else:
         tk.Label(logo_frame, text="🐄", font=("Segoe UI", 30), bg=C["header_dark"]).pack(pady=(0, 10))
 
-    # Títulos de la aplicación
+    # Títulos barra lateral.
     tk.Label(logo_frame, text="VACUNOS", font=("Segoe UI", 16, "bold"),
              bg=C["header_dark"], fg=C["text_white"]).pack()
     tk.Label(logo_frame, text="Gestión Ganadera", font=("Segoe UI", 9),
@@ -83,6 +87,7 @@ def menu():
     mostrar_resumen(area_trabajo)
     ventana.deiconify()
     ventana.mainloop()
+
 
 if __name__ == "__main__":
     menu()
